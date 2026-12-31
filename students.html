@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>历届学生介绍 | 扯谈Duke 群</title>
+<style>
+  body { margin:0; padding:8px; background:#fff; }
+  .accordion { max-width:800px; margin:6px auto; border-radius:8px; overflow:hidden; border:1px solid #ddd; }
+  .accordion-btn { width:100%; display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:#000080; color:#fff; border:none; cursor:pointer; font-size:18px; font-family:'Kaiti',KaiTi,楷体,serif; text-align:left; transition:background .2s; }
+  .accordion-btn.active { background:#00308F; }
+  .accordion-body { display:none; padding:10px 0 16px; background:#fff; border-top:1px solid #ddd; font-family:'KaiShu',KaiTi,楷体,serif; }
+  .accordion-body.open { display:block; }
+</style>
+</head>
+<body>
+<div class="accordion">
+  <button class="accordion-btn" onclick="toggleAccordion(this)">
+    <span>历届学生介绍</span><span class="accordion-arrow">&#9658;</span>
+  </button>
+  <div class="accordion-body">
+    <div style="padding:0 20px;font-size:18px;color:#000080;">
+        <p>一届届 Duke 学子，一段段成长故事</p>
+        <div id="student-photos">
+          <img src="https://raw.githubusercontent.com/parentsduke/students/main/1797814387136.png" alt="历届学生介绍图片" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;margin-bottom:12px;">
+          <img src="https://raw.githubusercontent.com/parentsduke/students/main/student_story.png" alt="历届学生介绍图片" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;margin-bottom:12px;">
+        </div>
+        <script>
+        (function () {
+          var box = document.getElementById('student-photos');
+          fetch('https://api.github.com/repos/parentsduke/students/contents/')
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (files) {
+              var list = files.filter(function (f) { return /\.(png|jpe?g|gif|webp)$/i.test(f.name); });
+              if (!list.length) return;
+              var tpl = box.querySelector('img');
+              box.textContent = '';
+              list.forEach(function (f) {
+                var img = tpl.cloneNode();
+                img.src = f.download_url;
+                box.appendChild(img);
+              });
+            })
+            .catch(function () {});
+        })();
+        </script>
+      </div>
+  </div>
+</div>
+<script>
+function toggleAccordion(btn) {
+  var open = btn.nextElementSibling.classList.toggle('open');
+  btn.classList.toggle('active', open);
+  btn.querySelector('.accordion-arrow').textContent = open ? '\u25BC' : '\u25BA';
+}
+</script>
+</body>
+</html>
